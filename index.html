@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover amazing travel destinations and book your next adventure with our travel agency">
+    <title>TravelVista | Discover Your Next Adventure</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#0F52BA',    // Deep blue
+                        secondary: '#FF8C42',   // Sunset orange
+                        accent: '#2EC4B6',      // Teal
+                    },
+                    fontFamily: {
+                        sans: ['Open Sans', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/custom.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- Header/Navbar -->
+    <header class="bg-white shadow-md fixed w-full z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#" class="text-2xl font-bold text-primary">
+                        <span class="text-secondary">Travel</span>Vista
+                    </a>
+                </div>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#hero" class="text-gray-600 hover:text-primary transition">Home</a>
+                    <a href="#destinations" class="text-gray-600 hover:text-primary transition">Destinations</a>
+                    <a href="#gallery" class="text-gray-600 hover:text-primary transition">Gallery</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-primary transition">Testimonials</a>
+                    <a href="#contact" class="text-gray-600 hover:text-primary transition">Contact</a>
+                </nav>
+                
+                <!-- CTA Button -->
+                <div class="hidden md:block">
+                    <a href="#contact" class="bg-primary text-white font-bold py-2 px-4 rounded transition duration-300 hover:bg-opacity-90">Book Now</a>
+                </div>
+                
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-gray-500 hover:text-primary focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="py-2 space-y-2">
+                    <a href="#hero" class="block px-4 py-2 text-gray-600 hover:text-primary transition">Home</a>
+                    <a href="#destinations" class="block px-4 py-2 text-gray-600 hover:text-primary transition">Destinations</a>
+                    <a href="#gallery" class="block px-4 py-2 text-gray-600 hover:text-primary transition">Gallery</a>
+                    <a href="#testimonials" class="block px-4 py-2 text-gray-600 hover:text-primary transition">Testimonials</a>
+                    <a href="#contact" class="block px-4 py-2 text-gray-600 hover:text-primary transition">Contact</a>
+                    <a href="#contact" class="block px-4 py-3 mt-2 bg-primary text-white font-bold rounded">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="hero" class="pt-24 md:pt-0 md:h-screen flex items-center relative overflow-hidden">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="assets/images/hero-bg.jpg" alt="Tropical beach destination" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+        </div>
+        
+        <!-- Content -->
+        <div class="container mx-auto px-4 relative z-1">
+            <div class="text-center text-white max-w-3xl mx-auto">
+                <h1 class="text-4xl md:text-6xl font-heading font-bold mb-4 transition duration-700 transform translate-y-10 opacity-0" id="hero-title">
+                    Discover Your Dream Destination
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 transition duration-700 delay-300 transform translate-y-10 opacity-0" id="hero-subtitle">
+                    Unforgettable experiences and exotic locations await your arrival
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 transition duration-700 delay-500 transform translate-y-10 opacity-0" id="hero-buttons">
+                    <a href="#destinations" class="bg-primary text-white font-bold py-3 px-8 rounded transition duration-300 hover:bg-opacity-90">Explore Destinations</a>
+                    <a href="#contact" class="bg-white text-primary font-bold py-3 px-8 rounded transition duration-300 hover:bg-gray-100">
+                        Book Now
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="hidden md:block absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <a href="#destinations" class="flex flex-col items-center">
+                <span class="mb-2">Scroll Down</span>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                </svg>
+            </a>
+        </div>
+    </section>
+    
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6 text-center">Popular Destinations</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+                Explore our handpicked selection of stunning locations around the globe, each offering unique experiences and unforgettable memories.
+            </p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Destination Card 1 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/images/destination-1.jpg" alt="Bali, Indonesia" class="w-full h-64 object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent text-white">
+                            <span class="bg-secondary text-white text-sm py-1 px-2 rounded-full">Featured</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-primary">Bali, Indonesia</h3>
+                            <div class="text-accent">
+                                <span class="font-bold">$1,299</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-yellow-500 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-600 ml-1">4.5 (128)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Experience the perfect blend of beautiful beaches, lush landscapes, and rich cultural heritage.
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>7 days / 6 nights</span>
+                        </div>
+                        <a href="#contact" class="block text-center text-white bg-primary hover:bg-primary-dark py-2 px-4 rounded transition duration-300">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 2 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/images/destination-2.jpg" alt="Santorini, Greece" class="w-full h-64 object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent text-white">
+                            <span class="bg-accent text-white text-sm py-1 px-2 rounded-full">Popular</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-primary">Santorini, Greece</h3>
+                            <div class="text-accent">
+                                <span class="font-bold">$1,899</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-yellow-500 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-gray-600 ml-1">5.0 (96)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Enjoy stunning sunsets, white-washed buildings, and crystal-clear waters on this Greek paradise.
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>8 days / 7 nights</span>
+                        </div>
+                        <a href="#contact" class="block text-center text-white bg-primary hover:bg-primary-dark py-2 px-4 rounded transition duration-300">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 3 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/images/destination-3.jpg" alt="Kyoto, Japan" class="w-full h-64 object-cover transform transition duration-500 group-hover:scale-110">
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-primary">Kyoto, Japan</h3>
+                            <div class="text-accent">
+                                <span class="font-bold">$2,199</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-yellow-500 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <span class="text-gray-600 ml-1">4.9 (73)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Immerse yourself in Japanese culture with ancient temples, beautiful gardens, and traditional experiences.
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>10 days / 9 nights</span>
+                        </div>
+                        <a href="#contact" class="block text-center text-white bg-primary hover:bg-primary-dark py-2 px-4 rounded transition duration-300">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Destination Card 4 -->
+                <div class="bg-white rounded-lg overflow-hidden shadow-lg transition duration-300 hover:shadow-xl group">
+                    <div class="relative overflow-hidden">
+                        <img src="assets/images/destination-4.jpg" alt="Paris, France" class="w-full h-64 object-cover transform transition duration-500 group-hover:scale-110">
+                        <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black to-transparent text-white">
+                            <span class="bg-secondary text-white text-sm py-1 px-2 rounded-full">Featured</span>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-primary">Paris, France</h3>
+                            <div class="text-accent">
+                                <span class="font-bold">$1,599</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center text-yellow-500 mb-2">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                            <span class="text-gray-600 ml-1">4.6 (112)</span>
+                        </div>
+                        <p class="text-gray-600 mb-4">
+                            Experience the city of love with iconic landmarks, world-class cuisine, and romantic atmosphere.
+                        </p>
+                        <div class="flex items-center text-gray-500 text-sm mb-4">
+                            <i class="fas fa-clock mr-2"></i>
+                            <span>6 days / 5 nights</span>
+                        </div>
+                        <a href="#contact" class="block text-center text-white bg-primary hover:bg-primary-dark py-2 px-4 rounded transition duration-300">
+                            View Details
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="bg-secondary text-white font-bold py-2 px-6 rounded transition duration-300 hover:bg-opacity-90">View All Destinations</a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6 text-center">Travel Gallery</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+                Immerse yourself in beautiful moments from our travelers' adventures around the world
+            </p>
+            
+            <!-- Gallery Filter (Optional) -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="gallery-filter-btn active px-4 py-2 rounded-full border border-gray-300 text-gray-600 transition-all duration-300 bg-primary text-white border-primary" data-filter="all">All</button>
+                <button class="gallery-filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 transition-all duration-300 hover:bg-gray-200" data-filter="beaches">Beaches</button>
+                <button class="gallery-filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 transition-all duration-300 hover:bg-gray-200" data-filter="mountains">Mountains</button>
+                <button class="gallery-filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 transition-all duration-300 hover:bg-gray-200" data-filter="cities">Cities</button>
+                <button class="gallery-filter-btn px-4 py-2 rounded-full border border-gray-300 text-gray-600 transition-all duration-300 hover:bg-gray-200" data-filter="wildlife">Wildlife</button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- Image 1 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="beaches">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-1.jpg" 
+                            alt="Tropical beach in Maldives" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-1.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 2 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="mountains">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-2.jpg" 
+                            alt="Mountain vista in Switzerland" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-2.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 3 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="cities">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-3.jpg" 
+                            alt="Tokyo cityscape at night" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-3.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 4 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="wildlife">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-4.jpg" 
+                            alt="Safari in Tanzania" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-4.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 5 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="beaches">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-5.jpg" 
+                            alt="Greek island beach" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-5.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 6 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="cities">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-6.jpg" 
+                            alt="Ancient architecture in Rome" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-6.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 7 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="mountains">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-7.jpg" 
+                            alt="Hiking in the Andes" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-7.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Image 8 -->
+                <div class="gallery-item relative overflow-hidden rounded-lg aspect-square cursor-pointer" data-category="wildlife">
+                    <div class="overflow-hidden rounded-lg shadow-md">
+                        <img 
+                            src="assets/images/gallery-8.jpg" 
+                            alt="Coral reef snorkeling" 
+                            class="w-full h-full object-cover transition duration-500 hover:scale-110"
+                            loading="lazy"
+                        >
+                        <div class="absolute inset-0 bg-black bg-opacity-40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                            <button class="gallery-zoom-btn w-12 h-12 rounded-full bg-white text-primary flex items-center justify-center transform scale-0 transition-transform duration-300 hover:bg-primary hover:text-white" data-src="assets/images/gallery-8.jpg">
+                                <i class="fas fa-search-plus"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Lightbox Container -->
+        <div id="lightbox" class="fixed inset-0 bg-black bg-opacity-90 z-50 hidden flex items-center justify-center">
+            <button id="lightbox-close" class="absolute top-6 right-6 text-white text-3xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <button id="lightbox-prev" class="absolute left-6 text-white text-4xl">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+            <img id="lightbox-img" src="" alt="Gallery image" class="max-h-[80vh] max-w-[80vw] object-contain">
+            <button id="lightbox-next" class="absolute right-6 text-white text-4xl">
+                <i class="fas fa-chevron-right"></i>
+            </button>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6 text-center">What Our Travelers Say</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+                Read authentic stories from travelers who have experienced our exceptional service and unforgettable destinations
+            </p>
+            
+            <!-- Testimonial Slider -->
+            <div class="testimonial-slider relative">
+                <div class="testimonial-track flex transition-transform duration-500" id="testimonial-track">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-slide w-full lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-white rounded-lg shadow-lg p-8 h-full flex flex-col">
+                            <div class="text-yellow-500 mb-4 text-xl">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-700 italic mb-6 flex-grow">
+                                "Our trip to Bali was absolutely perfect! The accommodations were stunning and the guided tours allowed us to experience the local culture in a way we never could have on our own. Highly recommended!"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="assets/images/testimonial-1.jpg" alt="Michael Lambert" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-primary">Michael Lambert</h4>
+                                    <p class="text-gray-600">Bali, Indonesia</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-slide w-full lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-white rounded-lg shadow-lg p-8 h-full flex flex-col">
+                            <div class="text-yellow-500 mb-4 text-xl">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <p class="text-gray-700 italic mb-6 flex-grow">
+                                "I've traveled with many agencies before, but TravelVista truly exceeded my expectations. From the initial planning to the return home, everything was seamless. The team was responsive and the itinerary was perfectly balanced."
+                            </p>
+                            <div class="flex items-center">
+                                <img src="assets/images/testimonial-2.jpg" alt="Sarah Cluet" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-primary">Sarah Cluet</h4>
+                                    <p class="text-gray-600">Paris, France</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-slide w-full lg:w-1/3 flex-shrink-0 px-4">
+                        <div class="bg-white rounded-lg shadow-lg p-8 h-full flex flex-col">
+                            <div class="text-yellow-500 mb-4 text-xl">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                            <p class="text-gray-700 italic mb-6 flex-grow">
+                                "The Japan tour was a life-changing experience. The attention to detail and the insider access to local experiences made all the difference. I'm already planning my next adventure with TravelVista!"
+                            </p>
+                            <div class="flex items-center">
+                                <img src="assets/images/testimonial-3.jpg" alt="Cristopher Miller" class="w-12 h-12 rounded-full object-cover">
+                                <div class="ml-4">
+                                    <h4 class="text-lg font-bold text-primary">Cristopher Miller</h4>
+                                    <p class="text-gray-600">Kyoto, Japan</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slider Controls -->
+                <button class="testimonial-prev absolute top-1/2 -left-4 transform -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition duration-300">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="testimonial-next absolute top-1/2 -right-4 transform -translate-y-1/2 w-10 h-10 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition duration-300">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Testimonial Dots -->
+            <div class="testimonial-dots flex justify-center mt-8 space-x-2" id="testimonial-dots">
+                <!-- Dots will be generated by JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contact Form Section -->
+    <section id="contact" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold text-primary mb-6 text-center">Contact Us</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-12">
+                Ready to start your adventure? Get in touch with our travel experts to plan your perfect getaway.
+            </p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- Contact Form -->
+                <div class="bg-white rounded-lg shadow-lg p-8">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Send Us a Message</h3>
+                    <form id="contact-form" class="space-y-6">
+                        <!-- Name Field -->
+                        <div>
+                            <label for="name" class="block text-gray-700 mb-2">Full Name</label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-primary-light focus:border-primary outline-none transition" 
+                                placeholder="Your name"
+                                required
+                            >
+                            <span class="error-message text-red-500 text-sm hidden" id="name-error">Please enter your name</span>
+                        </div>
+                        
+                        <!-- Email Field -->
+                        <div>
+                            <label for="email" class="block text-gray-700 mb-2">Email Address</label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-primary-light focus:border-primary outline-none transition" 
+                                placeholder="your.email@example.com"
+                                required
+                            >
+                            <span class="error-message text-red-500 text-sm hidden" id="email-error">Please enter a valid email address</span>
+                        </div>
+                        
+                        <!-- Destination Field -->
+                        <div>
+                            <label for="destination" class="block text-gray-700 mb-2">Preferred Destination</label>
+                            <select 
+                                id="destination" 
+                                name="destination"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-primary-light focus:border-primary outline-none transition"
+                                required
+                            >
+                                <option value="">Select a destination</option>
+                                <option value="Bali">Bali, Indonesia</option>
+                                <option value="Santorini">Santorini, Greece</option>
+                                <option value="Kyoto">Kyoto, Japan</option>
+                                <option value="Paris">Paris, France</option>
+                                <option value="Other">Other (specify in message)</option>
+                            </select>
+                            <span class="error-message text-red-500 text-sm hidden" id="destination-error">Please select a destination</span>
+                        </div>
+                        
+                        <!-- Message Field -->
+                        <div>
+                            <label for="message" class="block text-gray-700 mb-2">Your Message</label>
+                            <textarea 
+                                id="message" 
+                                name="message"
+                                rows="4"
+                                class="w-full px-4 py-2 border rounded-lg focus:ring focus:ring-primary-light focus:border-primary outline-none transition resize-none" 
+                                placeholder="Tell us about your travel preferences, questions, or special requirements"
+                                required
+                            ></textarea>
+                            <span class="error-message text-red-500 text-sm hidden" id="message-error">Please enter a message</span>
+                        </div>
+                        
+                        <!-- Privacy Checkbox -->
+                        <div class="flex items-start">
+                            <input 
+                                type="checkbox" 
+                                id="privacy" 
+                                name="privacy" 
+                                class="mt-1 mr-2"
+                                required
+                            >
+                            <label for="privacy" class="text-gray-700 text-sm">
+                                I agree to the <a href="#" class="text-primary hover:underline">Privacy Policy</a> and consent to being contacted regarding my travel inquiry
+                            </label>
+                        </div>
+                        
+                        <!-- Submit Button -->
+                        <div>
+                            <button 
+                                type="submit"
+                                class="w-full bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-primary-dark transition duration-300"
+                            >
+                                Send Message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="lg:pl-8">
+                    <h3 class="text-2xl font-bold text-primary mb-6">Our Information</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- Address Card -->
+                        <div class="bg-white rounded-lg shadow-lg p-6 flex">
+                            <div class="bg-primary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Office Location</h4>
+                                <p class="text-gray-600">123 Travel Street, Suite 456</p>
+                                <p class="text-gray-600">New York, NY 10001</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Email Card -->
+                        <div class="bg-white rounded-lg shadow-lg p-6 flex">
+                            <div class="bg-secondary text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Email Us</h4>
+                                <p class="text-gray-600">info@travelvista.com</p>
+                                <p class="text-gray-600">bookings@travelvista.com</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Phone Card -->
+                        <div class="bg-white rounded-lg shadow-lg p-6 flex">
+                            <div class="bg-accent text-white rounded-full w-12 h-12 flex items-center justify-center mr-4 flex-shrink-0">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-800 mb-1">Call Us</h4>
+                                <p class="text-gray-600">+1 (555) 123-4567</p>
+                                <p class="text-gray-600">Mon-Fri, 9am-6pm EST</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Social Media -->
+                        <div class="mt-8">
+                            <h4 class="font-bold text-gray-800 mb-4">Follow Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="bg-blue-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-700 transition">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" class="bg-blue-400 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-500 transition">
+                                    <i class="fab fa-twitter"></i>
+                                </a>
+                                <a href="#" class="bg-pink-600 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-pink-700 transition">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="#" class="bg-blue-800 text-white w-10 h-10 rounded-full flex items-center justify-center hover:bg-blue-900 transition">
+                                    <i class="fab fa-linkedin-in"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <!-- Footer Top -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8">
+                <!-- Company Info -->
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">
+                        <span class="text-secondary">Travel</span>Vista
+                    </h3>
+                    <p class="text-gray-400 mb-4">
+                        Providing unforgettable travel experiences and exceptional service since 2010. Let us help you discover the world's most amazing destinations.
+                    </p>
+                    <div class="flex space-x-4 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#hero" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#destinations" class="text-gray-400 hover:text-white transition">Destinations</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-white transition">Gallery</a></li>
+                        <li><a href="#testimonials" class="text-gray-400 hover:text-white transition">Testimonials</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Destinations -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Popular Destinations</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Bali, Indonesia</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Santorini, Greece</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Kyoto, Japan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Maldives</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Paris, France</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 border-b border-gray-700 pb-2">Subscribe</h4>
+                    <p class="text-gray-400 mb-4">Subscribe to our newsletter for travel tips and exclusive offers</p>
+                    <form class="space-y-2">
+                        <div>
+                            <input 
+                                type="email"
+                                placeholder="Your email address"
+                                class="w-full px-4 py-2 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-primary"
+                                required
+                            >
+                        </div>
+                        <button type="submit" class="w-full bg-secondary text-white font-bold py-2 rounded-lg hover:bg-opacity-90 transition">
+                            Subscribe
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <!-- Footer Bottom -->
+            <div class="pt-8 border-t border-gray-700 text-sm text-gray-400">
+                <div class="flex flex-col md:flex-row md:justify-between items-center">
+                    <div class="mb-4 md:mb-0">
+                        &copy; 2026 TravelVista. All rights reserved.
+                    </div>
+                    <div class="flex space-x-6">
+                        <a href="#" class="hover:text-white transition">Privacy Policy</a>
+                        <a href="#" class="hover:text-white transition">Terms of Service</a>
+                        <a href="#" class="hover:text-white transition">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript -->
+    <script src="js/main.js"></script>
+</body>
+</html>

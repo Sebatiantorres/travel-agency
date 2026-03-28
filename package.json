@@ -1,0 +1,29 @@
+{
+  "name": "travelvista-landing-page",
+  "version": "1.0.0",
+  "description": "A modern travel agency landing page built with Tailwind CSS",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx tailwindcss -i ./css/input.css -o ./css/custom.css --watch",
+    "build": "npx tailwindcss -i ./css/input.css -o ./css/custom.css --minify"
+  },
+  "keywords": [
+    "travel",
+    "landing page",
+    "tailwindcss",
+    "responsive",
+    "portfolio"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24",
+    "tailwindcss": "^3.3.2"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}
